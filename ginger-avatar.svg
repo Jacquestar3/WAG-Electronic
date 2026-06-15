@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520">
+  <defs>
+    <!-- Backgrounds -->
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#1b0d4a"/>
+      <stop offset="60%" stop-color="#0d1840"/>
+      <stop offset="100%" stop-color="#060c26"/>
+    </radialGradient>
+    <radialGradient id="glowBg" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#7b35f0" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0d1840" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Skin -->
+    <radialGradient id="skinGrad" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fde3c8"/>
+      <stop offset="70%" stop-color="#f5c6a0"/>
+      <stop offset="100%" stop-color="#e8aa7a"/>
+    </radialGradient>
+
+    <!-- Ginger hair -->
+    <radialGradient id="hairMain" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#e05a1a"/>
+      <stop offset="40%" stop-color="#c44010"/>
+      <stop offset="100%" stop-color="#8c2800"/>
+    </radialGradient>
+    <linearGradient id="hairShine" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ff9040" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#d04010" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#8c2800" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Dress -->
+    <linearGradient id="dressBodice" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4ff00"/>
+      <stop offset="60%" stop-color="#aaee00"/>
+      <stop offset="100%" stop-color="#88cc00"/>
+    </linearGradient>
+    <radialGradient id="dressSkirt" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ccff00"/>
+      <stop offset="50%" stop-color="#aaee00"/>
+      <stop offset="100%" stop-color="#77bb00"/>
+    </radialGradient>
+    <linearGradient id="pinkPuff" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff80d0"/>
+      <stop offset="100%" stop-color="#ee40b0"/>
+    </linearGradient>
+
+    <!-- Gold -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="40%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#c8a000"/>
+    </linearGradient>
+
+    <!-- Sparkle filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ── BACKGROUND ── -->
+  <rect width="400" height="520" fill="url(#bgGrad)"/>
+  <ellipse cx="200" cy="310" rx="190" ry="210" fill="url(#glowBg)"/>
+
+  <!-- Arch / portal glow -->
+  <ellipse cx="200" cy="200" rx="140" ry="170" fill="none" stroke="#7b35f0" stroke-width="1.5" opacity="0.3"/>
+  <ellipse cx="200" cy="200" rx="155" ry="185" fill="none" stroke="#aa55ff" stroke-width="0.7" opacity="0.2"/>
+
+  <!-- Bokeh / stars -->
+  <circle cx="42"  cy="60"  r="2.5" fill="#ffe066" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="360" cy="80"  r="2"   fill="#ffe066" opacity="0.8" filter="url(#glow)"/>
+  <circle cx="25"  cy="190" r="1.5" fill="#ffd700" opacity="0.7"/>
+  <circle cx="375" cy="160" r="2"   fill="#ffd700" opacity="0.7"/>
+  <circle cx="80"  cy="320" r="1.5" fill="#cc88ff" opacity="0.6"/>
+  <circle cx="330" cy="300" r="1.5" fill="#cc88ff" opacity="0.6"/>
+  <circle cx="60"  cy="420" r="1.5" fill="#ffe066" opacity="0.5"/>
+  <circle cx="340" cy="430" r="1.5" fill="#ffe066" opacity="0.5"/>
+  <!-- Small sparkle crosses -->
+  <g opacity="0.7" filter="url(#glow)">
+    <line x1="355" y1="68"  x2="355" y2="74"  stroke="#fff" stroke-width="1"/>
+    <line x1="352" y1="71"  x2="358" y2="71"  stroke="#fff" stroke-width="1"/>
+    <line x1="55"  y1="130" x2="55"  y2="136" stroke="#fff" stroke-width="1"/>
+    <line x1="52"  y1="133" x2="58"  y2="133" stroke="#fff" stroke-width="1"/>
+    <line x1="370" y1="230" x2="370" y2="236" stroke="#fff" stroke-width="1"/>
+    <line x1="367" y1="233" x2="373" y2="233" stroke="#fff" stroke-width="1"/>
+  </g>
+
+  <!-- Floral vines in background -->
+  <path d="M10,350 Q60,280 40,200" stroke="#ff80d0" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <circle cx="38" cy="205" r="6" fill="#ff80d0" opacity="0.3"/>
+  <circle cx="55" cy="290" r="4" fill="#ff60c0" opacity="0.25"/>
+  <path d="M390,380 Q340,300 360,210" stroke="#ff80d0" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <circle cx="362" cy="215" r="6" fill="#ff80d0" opacity="0.3"/>
+
+  <!-- ── DRESS ── -->
+  <!-- Wide skirt base -->
+  <ellipse cx="200" cy="440" rx="168" ry="82" fill="url(#dressSkirt)"/>
+  <!-- Skirt layers -->
+  <path d="M48,420 Q100,480 200,490 Q300,480 352,420 Q300,460 200,468 Q100,460 48,420 Z" fill="#99dd00" opacity="0.5"/>
+  <!-- Gold hem trim -->
+  <path d="M48,420 Q200,490 352,420" stroke="url(#goldGrad)" stroke-width="2" fill="none" opacity="0.7"/>
+
+  <!-- Pink puff sleeves -->
+  <ellipse cx="98"  cy="375" rx="72" ry="52" fill="url(#pinkPuff)" opacity="0.85"/>
+  <ellipse cx="302" cy="375" rx="72" ry="52" fill="url(#pinkPuff)" opacity="0.85"/>
+  <!-- Pink puff highlights -->
+  <ellipse cx="85"  cy="360" rx="30" ry="20" fill="#ffaadd" opacity="0.4"/>
+  <ellipse cx="290" cy="360" rx="30" ry="20" fill="#ffaadd" opacity="0.4"/>
+
+  <!-- Bodice -->
+  <path d="M152,285 Q200,268 248,285 L258,372 Q200,390 142,372 Z" fill="url(#dressBodice)"/>
+  <!-- Bodice shine -->
+  <path d="M165,285 Q200,272 235,285 L228,340 Q200,350 172,340 Z" fill="#eeff55" opacity="0.35"/>
+  <!-- Gold bodice trim -->
+  <path d="M152,285 Q200,274 248,285" stroke="url(#goldGrad)" stroke-width="2" fill="none"/>
+  <path d="M148,305 Q200,294 252,305" stroke="#ffd700" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <path d="M145,325 Q200,314 255,325" stroke="#ffd700" stroke-width="1" fill="none" opacity="0.4"/>
+  <!-- Gold floral bodice accents -->
+  <circle cx="200" cy="295" r="4" fill="#ffd700"/>
+  <circle cx="184" cy="310" r="3" fill="#ffd700" opacity="0.8"/>
+  <circle cx="216" cy="310" r="3" fill="#ffd700" opacity="0.8"/>
+  <circle cx="200" cy="326" r="3.5" fill="#ffd700"/>
+
+  <!-- ── ARMS ── -->
+  <!-- Left arm (hanging down) -->
+  <path d="M152,295 Q118,325 124,372 Q134,384 148,376 Q140,328 158,305 Z" fill="url(#skinGrad)"/>
+  <!-- Left hand -->
+  <ellipse cx="132" cy="376" rx="13" ry="9" fill="url(#skinGrad)"/>
+  <path d="M122,374 Q118,380 124,382" stroke="#e8aa7a" stroke-width="1.5" fill="none"/>
+
+  <!-- Right arm (raised, holding bird) -->
+  <path d="M248,295 Q282,258 318,238 Q326,235 324,247 Q298,260 268,305 Z" fill="url(#skinGrad)"/>
+  <!-- Right hand / palm -->
+  <ellipse cx="322" cy="245" rx="14" ry="9" fill="url(#skinGrad)" transform="rotate(-20,322,245)"/>
+
+  <!-- ── BLUE BIRD ── -->
+  <g filter="url(#glow)">
+    <!-- Body -->
+    <ellipse cx="345" cy="228" rx="16" ry="12" fill="#3a9de8"/>
+    <!-- Head -->
+    <circle cx="358" cy="218" r="10" fill="#3a9de8"/>
+    <!-- Breast (lighter) -->
+    <ellipse cx="352" cy="228" rx="8" ry="7" fill="#7abbf0" opacity="0.7"/>
+    <!-- Wing -->
+    <path d="M334,226 Q326,210 342,214 Q338,224 334,226 Z" fill="#2070c8"/>
+    <path d="M336,228 Q328,218 338,218" stroke="#5599e8" stroke-width="1.5" fill="none"/>
+    <!-- Tail -->
+    <path d="M330,232 Q320,238 324,245 Q332,238 335,233 Z" fill="#2070c8"/>
+    <!-- Beak -->
+    <path d="M364,218 L373,214 L368,222 Z" fill="#f4a623"/>
+    <!-- Eye -->
+    <circle cx="361" cy="215" r="3" fill="#1a1040"/>
+    <circle cx="362" cy="214" r="1" fill="white"/>
+  </g>
+
+  <!-- ── NECK ── -->
+  <path d="M186,258 Q200,250 214,258 L216,280 Q200,286 184,280 Z" fill="url(#skinGrad)"/>
+
+  <!-- ── HEAD / FACE ── -->
+  <!-- Ear -->
+  <ellipse cx="148" cy="218" rx="9"  ry="12" fill="url(#skinGrad)"/>
+  <ellipse cx="252" cy="218" rx="9"  ry="12" fill="url(#skinGrad)"/>
+  <!-- Face -->
+  <ellipse cx="200" cy="205" rx="58" ry="65" fill="url(#skinGrad)"/>
+  <!-- Face shadow / shading -->
+  <ellipse cx="200" cy="220" rx="45" ry="50" fill="#e8aa7a" opacity="0.15"/>
+
+  <!-- ── GINGER HAIR ── -->
+  <!-- Back hair volume (behind head) -->
+  <ellipse cx="200" cy="170" rx="66" ry="72" fill="#8c2800"/>
+  <!-- Main hair mass (front-layered) -->
+  <ellipse cx="200" cy="162" rx="61" ry="66" fill="url(#hairMain)"/>
+  <!-- Hair shine overlay -->
+  <ellipse cx="200" cy="155" rx="61" ry="66" fill="url(#hairShine)"/>
+  <!-- Left cascading curl -->
+  <path d="M142,175 Q120,205 125,240 Q135,256 146,242 Q134,218 144,195 Q148,180 148,175 Z" fill="#c04010"/>
+  <path d="M142,175 Q120,205 125,240" stroke="#e06020" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <!-- Right cascading curl -->
+  <path d="M258,175 Q280,205 275,240 Q265,256 254,242 Q266,218 256,195 Q252,180 252,175 Z" fill="#c04010"/>
+  <path d="M258,175 Q280,205 275,240" stroke="#e06020" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <!-- Hair highlights / strands -->
+  <path d="M155,140 Q175,118 195,132" stroke="#ff8040" stroke-width="2.5" fill="none" opacity="0.65" stroke-linecap="round"/>
+  <path d="M200,128 Q218,108 230,126" stroke="#ff9050" stroke-width="2"   fill="none" opacity="0.55" stroke-linecap="round"/>
+  <path d="M170,150 Q180,132 192,140" stroke="#e86030" stroke-width="1.8" fill="none" opacity="0.5"  stroke-linecap="round"/>
+  <!-- Top updo bun -->
+  <ellipse cx="200" cy="142" rx="36" ry="28" fill="#c04010"/>
+  <ellipse cx="200" cy="136" rx="26" ry="20" fill="#d85018"/>
+  <ellipse cx="195" cy="132" rx="12" ry="9"  fill="#e06428" opacity="0.7"/>
+
+  <!-- ── CROWN / TIARA ── -->
+  <g filter="url(#glow)">
+    <!-- Crown points -->
+    <polygon points="170,158 177,134 185,152 194,122 200,140 206,122 215,152 223,134 230,158" fill="url(#goldGrad)"/>
+    <!-- Crown base band -->
+    <rect x="168" y="154" width="64" height="8" rx="4" fill="url(#goldGrad)"/>
+    <!-- Crown gems -->
+    <circle cx="200" cy="126" r="6"   fill="#22cc66"/>
+    <circle cx="200" cy="126" r="3.5" fill="#16a050"/>
+    <circle cx="184" cy="145" r="4"   fill="#ff4488"/>
+    <circle cx="184" cy="145" r="2.2" fill="#cc2266"/>
+    <circle cx="216" cy="145" r="4"   fill="#ff4488"/>
+    <circle cx="216" cy="145" r="2.2" fill="#cc2266"/>
+    <!-- Small accent diamonds -->
+    <circle cx="192" cy="155" r="2.5" fill="#fffacc"/>
+    <circle cx="200" cy="155" r="2.5" fill="#fffacc"/>
+    <circle cx="208" cy="155" r="2.5" fill="#fffacc"/>
+  </g>
+
+  <!-- ── EYES ── -->
+  <!-- Left eye shadow -->
+  <ellipse cx="177" cy="202" rx="14" ry="10" fill="#d4956d" opacity="0.25"/>
+  <!-- Left eye white -->
+  <ellipse cx="177" cy="203" rx="13" ry="10" fill="white"/>
+  <!-- Left iris -->
+  <circle cx="179" cy="205" r="7" fill="#3d200a"/>
+  <circle cx="179" cy="205" r="4.5" fill="#1a0a00"/>
+  <!-- Left eye highlights -->
+  <circle cx="181" cy="202" r="2"   fill="white" opacity="0.9"/>
+  <circle cx="176" cy="207" r="1.2" fill="white" opacity="0.5"/>
+  <!-- Left upper lashes -->
+  <path d="M165,198 Q171,192 185,196" stroke="#1a0a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <line x1="166" y1="200" x2="163" y2="195" stroke="#1a0a00" stroke-width="1.5"/>
+  <line x1="170" y1="196" x2="168" y2="190" stroke="#1a0a00" stroke-width="1.5"/>
+  <line x1="176" y1="194" x2="175" y2="188" stroke="#1a0a00" stroke-width="1.5"/>
+  <line x1="183" y1="196" x2="183" y2="190" stroke="#1a0a00" stroke-width="1.5"/>
+  <!-- Left lower lash line -->
+  <path d="M165,208 Q174,214 190,210" stroke="#3d200a" stroke-width="1.2" fill="none" opacity="0.5"/>
+
+  <!-- Right eye shadow -->
+  <ellipse cx="223" cy="202" rx="14" ry="10" fill="#d4956d" opacity="0.25"/>
+  <!-- Right eye white -->
+  <ellipse cx="223" cy="203" rx="13" ry="10" fill="white"/>
+  <!-- Right iris -->
+  <circle cx="221" cy="205" r="7" fill="#3d200a"/>
+  <circle cx="221" cy="205" r="4.5" fill="#1a0a00"/>
+  <!-- Right eye highlights -->
+  <circle cx="223" cy="202" r="2"   fill="white" opacity="0.9"/>
+  <circle cx="218" cy="207" r="1.2" fill="white" opacity="0.5"/>
+  <!-- Right upper lashes -->
+  <path d="M215,196 Q229,192 235,198" stroke="#1a0a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <line x1="217" y1="196" x2="217" y2="190" stroke="#1a0a00" stroke-width="1.5"/>
+  <line x1="224" y1="194" x2="225" y2="188" stroke="#1a0a00" stroke-width="1.5"/>
+  <line x1="230" y1="196" x2="232" y2="190" stroke="#1a0a00" stroke-width="1.5"/>
+  <line x1="234" y1="199" x2="237" y2="195" stroke="#1a0a00" stroke-width="1.5"/>
+  <!-- Right lower lash line -->
+  <path d="M210,210 Q224,214 236,208" stroke="#3d200a" stroke-width="1.2" fill="none" opacity="0.5"/>
+
+  <!-- Eyebrows (auburn/ginger) -->
+  <path d="M164,191 Q177,185 190,189" stroke="#8b3010" stroke-width="3"   fill="none" stroke-linecap="round"/>
+  <path d="M164,191 Q177,185 190,189" stroke="#c04010" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <path d="M210,189 Q223,185 236,191" stroke="#8b3010" stroke-width="3"   fill="none" stroke-linecap="round"/>
+  <path d="M210,189 Q223,185 236,191" stroke="#c04010" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Nose -->
+  <path d="M196,218 Q200,228 204,218" stroke="#d4956d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="195" cy="225" rx="3.5" ry="2.5" fill="#d4956d" opacity="0.45"/>
+  <ellipse cx="205" cy="225" rx="3.5" ry="2.5" fill="#d4956d" opacity="0.45"/>
+
+  <!-- Smile -->
+  <!-- Lower lip -->
+  <path d="M183,238 Q200,252 217,238 Q200,248 183,238 Z" fill="#e88080" opacity="0.85"/>
+  <!-- Upper lip -->
+  <path d="M183,238 Q191,233 200,235 Q209,233 217,238 Q209,236 200,237 Q191,236 183,238 Z" fill="#cc5555"/>
+  <!-- Teeth -->
+  <path d="M186,240 Q200,250 214,240 Q200,246 186,240 Z" fill="white" opacity="0.95"/>
+  <!-- Mouth line -->
+  <path d="M183,238 Q200,244 217,238" stroke="#cc5555" stroke-width="1.2" fill="none"/>
+
+  <!-- Cheek blush -->
+  <ellipse cx="162" cy="225" rx="18" ry="9" fill="#ffbbbb" opacity="0.35"/>
+  <ellipse cx="238" cy="225" rx="18" ry="9" fill="#ffbbbb" opacity="0.35"/>
+
+  <!-- ── GOLD JEWELLERY ── -->
+  <!-- Necklace -->
+  <path d="M178,272 Q200,284 222,272" stroke="url(#goldGrad)" stroke-width="2.5" fill="none"/>
+  <path d="M178,272 Q200,284 222,272" stroke="#ffe066" stroke-width="1" fill="none" opacity="0.6"/>
+  <!-- Centre gem pendant -->
+  <circle cx="200" cy="282" r="7" fill="#ffd700"/>
+  <circle cx="200" cy="282" r="5" fill="#22cc66"/>
+  <circle cx="200" cy="282" r="3" fill="#16a050"/>
+  <circle cx="198" cy="280" r="1.2" fill="white" opacity="0.7"/>
+  <!-- Side chain beads -->
+  <circle cx="184" cy="274" r="2.5" fill="#ffd700"/>
+  <circle cx="216" cy="274" r="2.5" fill="#ffd700"/>
+  <circle cx="190" cy="278" r="2"   fill="#ffd700" opacity="0.8"/>
+  <circle cx="210" cy="278" r="2"   fill="#ffd700" opacity="0.8"/>
+
+  <!-- Earrings -->
+  <circle cx="148" cy="214" r="6"   fill="url(#goldGrad)"/>
+  <ellipse cx="148" cy="226" rx="4" ry="7" fill="url(#goldGrad)"/>
+  <circle cx="148" cy="233" r="3"   fill="#22cc66"/>
+  <circle cx="252" cy="214" r="6"   fill="url(#goldGrad)"/>
+  <ellipse cx="252" cy="226" rx="4" ry="7" fill="url(#goldGrad)"/>
+  <circle cx="252" cy="233" r="3"   fill="#22cc66"/>
+
+  <!-- Gold bracelet (right wrist) -->
+  <ellipse cx="268" cy="298" rx="9" ry="5.5" fill="url(#goldGrad)" transform="rotate(-25,268,298)" opacity="0.9"/>
+
+  <!-- ── TEXT HEADER ── -->
+  <text x="200" y="24" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="12" font-weight="bold" letter-spacing="2"
+        fill="#ffd700" opacity="0.9" filter="url(#glow)">JACQUELINE WILLIAMS</text>
+  <text x="200" y="38" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="9" letter-spacing="1"
+        fill="#ddbbff" opacity="0.75">presents</text>
+
+  <!-- ── TITLE FOOTER ── -->
+  <text x="200" y="490" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="10" letter-spacing="1"
+        fill="#ddbbff" opacity="0.8">The Adventures of</text>
+  <text x="200" y="510" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="18" font-weight="bold" font-style="italic"
+        fill="#ffd700" filter="url(#glow)">Princess Ginger</text>
+
+  <!-- Bottom star accents -->
+  <text x="140" y="511" text-anchor="middle" font-size="10" fill="#ffd700" opacity="0.7">✦</text>
+  <text x="260" y="511" text-anchor="middle" font-size="10" fill="#ffd700" opacity="0.7">✦</text>
+</svg>

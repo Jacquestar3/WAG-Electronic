@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Princess Ginger Avatar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 40%, #1b0d4a, #060c26);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .avatar-frame {
+      border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+      box-shadow:
+        0 0 40px #7b35f0aa,
+        0 0 80px #7b35f055,
+        0 0 0 3px #ffd70055;
+      overflow: hidden;
+      background: #0d1840;
+    }
+    .avatar-frame svg {
+      display: block;
+    }
+    h1 {
+      color: #ffd700;
+      font-size: 1.6rem;
+      font-style: italic;
+      text-shadow: 0 0 18px #ffd700aa, 0 0 40px #aa77ff88;
+      letter-spacing: 1px;
+    }
+    p {
+      color: #ddbbff;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar-frame">
+      <object data="ginger-avatar.svg" type="image/svg+xml" width="320" height="416"></object>
+    </div>
+    <div style="text-align:center">
+      <p>Jacqueline Williams presents</p>
+      <h1>Princess Ginger</h1>
+    </div>
+  </div>
+</body>
+</html>
