@@ -890,6 +890,161 @@ p + p { margin-top: 1rem; }
 }
 
 /* ============================================================
+   SINGING AVATAR SECTION
+   ============================================================ */
+
+.avatar-section {
+  background: linear-gradient(160deg, var(--ivory) 60%, #f0e8de 100%);
+  overflow: hidden;
+}
+
+.avatar-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* ---- Stage ---- */
+.avatar-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 340px;
+}
+
+.avatar-svg {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  filter: drop-shadow(0 10px 28px rgba(196,130,154,0.22));
+}
+
+/* ---- Musical notes ---- */
+.mnote {
+  position: absolute;
+  font-size: 1.625rem;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+}
+
+.mnote-1 { bottom: 175px; left: 40%; }
+.mnote-2 { bottom: 155px; left: 56%; }
+.mnote-3 { bottom: 165px; left: 30%; }
+.mnote-4 { bottom: 145px; left: 63%; }
+
+.avatar-stage.singing .mnote-1 { animation: mnote-rise 2.2s ease-out 0s    infinite; }
+.avatar-stage.singing .mnote-2 { animation: mnote-rise 2.2s ease-out 0.55s  infinite; }
+.avatar-stage.singing .mnote-3 { animation: mnote-rise 2.2s ease-out 1.1s   infinite; }
+.avatar-stage.singing .mnote-4 { animation: mnote-rise 2.2s ease-out 1.65s  infinite; }
+
+@keyframes mnote-rise {
+  0%   { opacity: 0;   transform: translateY(0)     scale(0.75); }
+  12%  { opacity: 1; }
+  82%  { opacity: 0.7; }
+  100% { opacity: 0;   transform: translateY(-92px) scale(1.15); }
+}
+
+/* ---- Figure sway ---- */
+.av-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.avatar-stage.singing .av-figure {
+  animation: av-sway 1.7s ease-in-out infinite;
+}
+
+@keyframes av-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%       { transform: rotate(2.5deg);  }
+}
+
+/* ---- Eye blink (always active) ---- */
+.av-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: scaleY(0);
+}
+
+.av-lid-l { animation: av-blink 5.2s ease-in-out 0s     infinite; }
+.av-lid-r { animation: av-blink 5.2s ease-in-out 0.07s  infinite; }
+
+@keyframes av-blink {
+  0%, 88%, 100% { transform: scaleY(0); }
+  93%            { transform: scaleY(1); }
+}
+
+/* ---- Resting smile ---- */
+.av-smile {
+  transition: opacity 0.18s;
+}
+
+.avatar-stage.singing .av-smile {
+  opacity: 0;
+}
+
+/* ---- Singing mouth ---- */
+.av-sing-mouth {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.avatar-stage:not(.singing) .av-sing-mouth {
+  transform: scaleY(0);
+}
+
+.avatar-stage.singing .av-sing-mouth {
+  animation: mouth-sing 0.65s ease-in-out infinite alternate;
+}
+
+@keyframes mouth-sing {
+  from { transform: scaleY(0.05); }
+  to   { transform: scaleY(1);    }
+}
+
+/* ---- Text side ---- */
+.avatar-intro {
+  color: var(--text-body);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  margin-bottom: 2rem;
+  max-width: 42ch;
+}
+
+.avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1rem;
+}
+
+.avatar-btn-icon {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .avatar-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  .avatar-stage      { order: 1; height: 270px; }
+  .avatar-text-side  { order: 2; }
+  .avatar-intro      { max-width: 100%; margin-left: auto; margin-right: auto; }
+  .mnote-1 { left: 42%; }
+  .mnote-2 { left: 54%; }
+  .mnote-3 { left: 32%; }
+  .mnote-4 { left: 60%; }
+}
+
+/* ============================================================
    ANIMATIONS (respects prefers-reduced-motion)
    ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
@@ -901,5 +1056,15 @@ p + p { margin-top: 1rem; }
   .fade-in.visible {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-figure,
+  .av-lid-l,
+  .av-lid-r,
+  .av-sing-mouth,
+  .mnote {
+    animation: none !important;
   }
 }

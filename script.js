@@ -58,6 +58,19 @@ form.addEventListener('submit', (e) => {
   success.querySelector('p').textContent = `Thank you, ${name}! You're now part of the circle. ✨`;
 });
 
+// ---------- Singing avatar ----------
+const avatarToggle = document.getElementById('avatar-toggle');
+const avatarStage  = document.getElementById('avatar-stage');
+
+if (avatarToggle && avatarStage) {
+  avatarToggle.addEventListener('click', () => {
+    const singing = avatarStage.classList.toggle('singing');
+    avatarToggle.setAttribute('aria-pressed', String(singing));
+    avatarToggle.querySelector('.avatar-btn-icon').innerHTML = singing ? '&#9646;&#9646;' : '&#9654;';
+    avatarToggle.querySelector('.avatar-btn-text').textContent = singing ? 'Pause' : 'Play Welcome';
+  });
+}
+
 // ---------- Footer year ----------
 const yearEl = document.getElementById('footer-year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();

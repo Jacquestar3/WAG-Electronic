@@ -49,6 +49,132 @@
     </div>
   </section>
 
+  <!-- ===== SINGING AVATAR ===== -->
+  <section class="section avatar-section" id="serenade">
+    <div class="container">
+      <div class="avatar-layout">
+
+        <!-- Avatar stage -->
+        <div class="avatar-stage" id="avatar-stage">
+          <span class="mnote mnote-1" aria-hidden="true">♪</span>
+          <span class="mnote mnote-2" aria-hidden="true">♫</span>
+          <span class="mnote mnote-3" aria-hidden="true">♩</span>
+          <span class="mnote mnote-4" aria-hidden="true">♬</span>
+
+          <svg class="avatar-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="av-floor-glow" cx="50%" cy="90%" r="55%">
+                <stop offset="0%" stop-color="#C8A876" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#C8A876" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Floor glow -->
+            <ellipse cx="100" cy="290" rx="68" ry="12" fill="url(#av-floor-glow)"/>
+
+            <!-- Figure (entire body group for sway) -->
+            <g class="av-figure">
+
+              <!-- Dress / gown -->
+              <path d="M70,218 Q56,250 40,292 L160,292 Q144,250 130,218 Z" fill="#C4829A"/>
+              <path d="M82,218 Q78,240 74,264 L126,264 Q122,240 118,218 Z" fill="#D494AE" opacity="0.45"/>
+              <path d="M70,218 Q63,242 59,264 L80,264 Q82,242 85,218 Z" fill="#A36080" opacity="0.4"/>
+
+              <!-- Bodice -->
+              <path d="M70,218 L80,200 Q100,210 120,200 L130,218 Q115,230 100,230 Q85,230 70,218 Z" fill="#B5738A"/>
+
+              <!-- Shoulders -->
+              <ellipse cx="100" cy="206" rx="48" ry="14" fill="#C4829A"/>
+
+              <!-- Left arm (raised, gesturing) -->
+              <path d="M57,207 C44,196 34,182 28,167" stroke="#C8906A" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <circle cx="27" cy="164" r="9" fill="#C8906A"/>
+
+              <!-- Right arm (raised, gesturing) -->
+              <path d="M143,207 C156,196 166,182 172,167" stroke="#C8906A" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <circle cx="173" cy="164" r="9" fill="#C8906A"/>
+
+              <!-- Neck -->
+              <rect x="87" y="172" width="26" height="30" rx="13" fill="#C8906A"/>
+
+              <!-- Head -->
+              <ellipse cx="100" cy="133" rx="43" ry="46" fill="#C8906A"/>
+
+              <!-- Natural/curly hair -->
+              <ellipse cx="100" cy="103" rx="48" ry="38" fill="#1A0E08"/>
+              <ellipse cx="60"  cy="118" rx="21" ry="28" fill="#1A0E08"/>
+              <ellipse cx="140" cy="118" rx="21" ry="28" fill="#1A0E08"/>
+              <ellipse cx="84"  cy="92"  rx="15" ry="10" fill="#321508" opacity="0.5"/>
+              <ellipse cx="116" cy="90"  rx="10" ry="7"  fill="#321508" opacity="0.4"/>
+
+              <!-- Ears -->
+              <ellipse cx="57"  cy="134" rx="6.5" ry="8.5" fill="#B07848"/>
+              <ellipse cx="143" cy="134" rx="6.5" ry="8.5" fill="#B07848"/>
+              <!-- Gold hoop earrings -->
+              <circle cx="57"  cy="143" r="5.5" fill="none" stroke="#C8A876" stroke-width="2.5"/>
+              <circle cx="143" cy="143" r="5.5" fill="none" stroke="#C8A876" stroke-width="2.5"/>
+
+              <!-- Left eye -->
+              <g class="av-eye">
+                <ellipse cx="82" cy="126" rx="9"   ry="10"  fill="white"/>
+                <ellipse cx="82" cy="127" rx="5.5" ry="6"   fill="#1A0E08"/>
+                <circle  cx="80" cy="124" r="2.2"           fill="white"/>
+                <ellipse class="av-lid av-lid-l" cx="82" cy="126" rx="9" ry="10" fill="#C8906A"/>
+              </g>
+
+              <!-- Right eye -->
+              <g class="av-eye">
+                <ellipse cx="118" cy="126" rx="9"   ry="10"  fill="white"/>
+                <ellipse cx="118" cy="127" rx="5.5" ry="6"   fill="#1A0E08"/>
+                <circle  cx="116" cy="124" r="2.2"           fill="white"/>
+                <ellipse class="av-lid av-lid-r" cx="118" cy="126" rx="9" ry="10" fill="#C8906A"/>
+              </g>
+
+              <!-- Eyebrows -->
+              <path d="M72,112 Q82,107 91,111" stroke="#1A0E08" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M109,111 Q118,107 128,112" stroke="#1A0E08" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+              <!-- Nose -->
+              <path d="M100,140 Q97,148 93,151 Q100,153 107,151 Q103,148 100,140" fill="#A87050" opacity="0.6"/>
+
+              <!-- Resting smile (visible when not singing) -->
+              <path class="av-smile" d="M88,158 Q100,167 112,158" stroke="#9B4050" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Singing mouth (animates when .singing is active) -->
+              <g class="av-sing-mouth">
+                <ellipse cx="100" cy="160" rx="12" ry="8"  fill="#6B2030"/>
+                <ellipse cx="100" cy="156" rx="10" ry="5"  fill="white"/>
+                <path d="M88,154 Q94,150 100,152 Q106,150 112,154" fill="#D4607A"/>
+                <path d="M88,157 Q100,165 112,157" fill="#C4536A"/>
+              </g>
+
+              <!-- Cheek blush -->
+              <ellipse cx="70"  cy="140" rx="12" ry="7" fill="#F09090" opacity="0.28"/>
+              <ellipse cx="130" cy="140" rx="12" ry="7" fill="#F09090" opacity="0.28"/>
+
+              <!-- Gold necklace pendant -->
+              <line x1="100" y1="172" x2="100" y2="183" stroke="#C8A876" stroke-width="1.5"/>
+              <circle cx="100" cy="184" r="3.5" fill="#C8A876"/>
+
+            </g><!-- end av-figure -->
+          </svg>
+        </div><!-- end avatar-stage -->
+
+        <!-- Text + controls -->
+        <div class="avatar-text-side">
+          <p class="section-eyebrow">A Warm Welcome</p>
+          <h2 class="section-title">Meet Jacqueline</h2>
+          <p class="avatar-intro">Words have always been my music. Every story I write is a song for the soul — a melody that lingers long after the final page is turned. Press play for a little welcome from the heart.</p>
+          <button class="btn btn-primary avatar-btn" id="avatar-toggle" aria-pressed="false">
+            <span class="avatar-btn-icon" aria-hidden="true">&#9654;</span>
+            <span class="avatar-btn-text">Play Welcome</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- ===== BOOKS ===== -->
   <section class="section books-section" id="books">
     <div class="container">
