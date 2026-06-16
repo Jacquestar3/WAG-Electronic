@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacqueline A. Williams — Author</title>
+  <meta name="description" content="Official website of Jacqueline A. Williams — author of uplifting, heartfelt stories that connect and inspire." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner">
+      <a href="#hero" class="nav-logo">Jacqueline A. Williams</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#books">Books</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome</p>
+      <h1 class="hero-title">Jacqueline<br /><em>A. Williams</em></h1>
+      <p class="hero-tagline">Stories that warm the heart, stir the soul,<br />and remind us of the beauty within every journey.</p>
+      <div class="hero-actions">
+        <a href="#books" class="btn btn-primary">Explore My Books</a>
+        <a href="#about" class="btn btn-ghost">About Me</a>
+      </div>
+    </div>
+    <div class="hero-flourish">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M100,20 C130,20 160,50 160,100 C160,150 130,180 100,180 C70,180 40,150 40,100 C40,50 70,20 100,20 Z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+        <path d="M100,10 C140,10 170,45 170,100 C170,155 140,190 100,190 C60,190 30,155 30,100 C30,45 60,10 100,10 Z" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+        <text x="100" y="107" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="currentColor" opacity="0.12">J</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== SINGING AVATAR ===== -->
+  <section class="section avatar-section" id="serenade">
+    <div class="container">
+      <div class="avatar-layout">
+
+        <!-- Avatar stage -->
+        <div class="avatar-stage" id="avatar-stage">
+          <span class="mnote mnote-1" aria-hidden="true">♪</span>
+          <span class="mnote mnote-2" aria-hidden="true">♫</span>
+          <span class="mnote mnote-3" aria-hidden="true">♩</span>
+          <span class="mnote mnote-4" aria-hidden="true">♬</span>
+
+          <svg class="avatar-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="av-floor-glow" cx="50%" cy="90%" r="55%">
+                <stop offset="0%" stop-color="#C8A876" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#C8A876" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="av-aura" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Magical aura -->
+            <ellipse cx="100" cy="165" rx="90" ry="128" fill="url(#av-aura)"/>
+            <!-- Floor glow -->
+            <ellipse cx="100" cy="290" rx="68" ry="12" fill="url(#av-floor-glow)"/>
+
+            <!-- Figure (sways as a unit) -->
+            <g class="av-figure">
+
+              <!-- === LIME-GREEN SKIRT (base) === -->
+              <path d="M50,214 Q28,252 16,291 L184,291 Q172,252 150,214 Z" fill="#C6E537"/>
+              <path d="M58,220 Q40,254 33,280 L167,280 Q160,254 142,220 Z" fill="#D4F044" opacity="0.65"/>
+              <path d="M70,228 Q58,255 55,271 L145,271 Q142,255 130,228 Z" fill="#E8F880" opacity="0.55"/>
+              <!-- Pink organza overlay (transparent over lime) -->
+              <path d="M50,214 Q30,250 20,288 L180,288 Q170,250 150,214 Z" fill="#FF6B9E" opacity="0.28"/>
+              <!-- Skirt shimmer highlight -->
+              <path d="M88,218 Q84,245 82,268 L118,268 Q116,245 112,218 Z" fill="#F0FF90" opacity="0.3"/>
+
+              <!-- === LIME-GREEN BODICE === -->
+              <path d="M63,178 Q62,213 66,216 Q100,228 134,216 Q138,213 137,178 Q117,170 100,172 Q83,170 63,178 Z" fill="#C6E537"/>
+              <!-- Bodice center ruching / texture -->
+              <path d="M97,178 Q99,196 100,213 Q101,196 103,178" stroke="#B5D420" stroke-width="1.5" fill="none" opacity="0.7"/>
+              <path d="M93,179 Q95,197 96,214 Q97,197 98,180" stroke="#B5D420" stroke-width="1" fill="none" opacity="0.5"/>
+              <path d="M107,179 Q104,197 103,214 Q104,197 106,180" stroke="#B5D420" stroke-width="1" fill="none" opacity="0.5"/>
+              <!-- Sweetheart neckline shaping -->
+              <path d="M63,178 Q83,190 100,186 Q117,190 137,178" fill="#B5D420"/>
+              <!-- Gold neckline trim -->
+              <path d="M63,178 Q83,171 100,174 Q117,171 137,178" stroke="#E8C840" stroke-width="2" fill="none"/>
+              <!-- Gold embellishment dots -->
+              <circle cx="100" cy="194" r="3.5" fill="#E8C840"/>
+              <circle cx="88"  cy="200" r="2.5" fill="#E8C840"/>
+              <circle cx="112" cy="200" r="2.5" fill="#E8C840"/>
+              <circle cx="100" cy="207" r="2"   fill="#E8C840"/>
+              <!-- Pink waist sash (connects pink sleeves to skirt) -->
+              <path d="M63,213 Q100,222 137,213 Q137,218 134,216 Q100,228 66,216 Q63,218 63,213 Z" fill="#FF6B9E" opacity="0.6"/>
+              <!-- Gold waist trim -->
+              <path d="M66,216 Q100,228 134,216" stroke="#E8C840" stroke-width="2" fill="none"/>
+
+              <!-- === PINK POOFY SLEEVES === -->
+              <ellipse cx="50"  cy="193" rx="25" ry="18" fill="#FF6B9E"/>
+              <ellipse cx="41"  cy="198" rx="15" ry="11" fill="#FF8BB5"/>
+              <ellipse cx="150" cy="193" rx="25" ry="18" fill="#FF6B9E"/>
+              <ellipse cx="159" cy="198" rx="15" ry="11" fill="#FF8BB5"/>
+
+              <!-- === ARMS === -->
+              <!-- Left arm (relaxed, slightly down) -->
+              <path d="M52,207 C38,218 32,230 34,242" stroke="#6B3A15" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <ellipse cx="34" cy="243" rx="8" ry="6.5" fill="#7A4520"/>
+              <!-- Right arm (raised — bird perches here) -->
+              <path d="M148,207 C160,194 168,180 164,165" stroke="#6B3A15" stroke-width="11" fill="none" stroke-linecap="round"/>
+              <!-- Open palm / raised hand -->
+              <ellipse cx="163" cy="163" rx="9" ry="7" fill="#7A4520" transform="rotate(-18,163,163)"/>
+
+              <!-- === NECK === -->
+              <rect x="88" y="172" width="24" height="20" rx="11" fill="#7A4520"/>
+
+              <!-- === HEAD === -->
+              <ellipse cx="100" cy="136" rx="40" ry="44" fill="#7A4520"/>
+
+              <!-- === HAIR (elegant updo) === -->
+              <ellipse cx="100" cy="96"  rx="37" ry="27" fill="#1A0A05"/>
+              <ellipse cx="100" cy="87"  rx="24" ry="17" fill="#2A1008"/>
+              <ellipse cx="64"  cy="118" rx="14" ry="23" fill="#1A0A05"/>
+              <ellipse cx="136" cy="118" rx="14" ry="23" fill="#1A0A05"/>
+              <!-- Loose curls framing face -->
+              <path d="M64,116 Q57,132 59,148 Q61,156 66,153" stroke="#1A0A05" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M136,116 Q143,132 141,148 Q139,156 134,153" stroke="#1A0A05" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <!-- Hair shine highlight -->
+              <ellipse cx="87" cy="83" rx="14" ry="9" fill="#321208" opacity="0.5"/>
+
+              <!-- === GOLD TIARA / CROWN === -->
+              <g class="av-crown">
+                <!-- Band -->
+                <rect x="71" y="75" width="58" height="9" rx="3" fill="#E8C840"/>
+                <rect x="71" y="75" width="58" height="3" rx="1.5" fill="#FFE580" opacity="0.55"/>
+                <!-- Five crown points -->
+                <polygon points="76,75 80,61 84,75"   fill="#E8C840"/>
+                <polygon points="88,75 92,57 96,75"   fill="#E8C840"/>
+                <polygon points="97,75 100,52 103,75" fill="#E8C840"/>
+                <polygon points="104,75 108,57 112,75" fill="#E8C840"/>
+                <polygon points="116,75 120,61 124,75" fill="#E8C840"/>
+                <!-- Center emerald gem -->
+                <ellipse cx="100" cy="54" rx="5"   ry="6"   fill="#50C878"/>
+                <ellipse cx="100" cy="53" rx="3"   ry="3.5" fill="#A0FFCA" opacity="0.6"/>
+                <!-- Side gems -->
+                <ellipse cx="92" cy="59" rx="3.5" ry="4"   fill="#50C878"/>
+                <ellipse cx="108" cy="59" rx="3.5" ry="4"  fill="#50C878"/>
+                <circle  cx="80" cy="64" r="2.5"            fill="#50C878"/>
+                <circle  cx="120" cy="64" r="2.5"           fill="#50C878"/>
+              </g>
+
+              <!-- === EARS === -->
+              <ellipse cx="60"  cy="132" rx="6"   ry="8"   fill="#694018"/>
+              <ellipse cx="140" cy="132" rx="6"   ry="8"   fill="#694018"/>
+              <!-- Gold drop earrings (emerald stones) -->
+              <line x1="60"  y1="140" x2="60"  y2="150" stroke="#E8C840" stroke-width="2"/>
+              <ellipse cx="60"  cy="153" rx="5" ry="6.5" fill="#E8C840"/>
+              <ellipse cx="60"  cy="154" rx="3" ry="4"   fill="#50C878"/>
+              <line x1="140" y1="140" x2="140" y2="150" stroke="#E8C840" stroke-width="2"/>
+              <ellipse cx="140" cy="153" rx="5" ry="6.5" fill="#E8C840"/>
+              <ellipse cx="140" cy="154" rx="3" ry="4"   fill="#50C878"/>
+
+              <!-- === LEFT EYE (with gold glam makeup) === -->
+              <g class="av-eye">
+                <!-- Gold eyeshadow -->
+                <ellipse cx="84" cy="119" rx="11" ry="6" fill="#D4A030" opacity="0.45"/>
+                <ellipse cx="84" cy="122" rx="9.5" ry="9" fill="white"/>
+                <ellipse cx="84" cy="123" rx="5.5" ry="6" fill="#1A0A05"/>
+                <circle  cx="82" cy="120" r="2.2"         fill="white"/>
+                <!-- Dramatic lash line -->
+                <path d="M74.5,116 Q84,111 93.5,116" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <line x1="77" y1="115" x2="74" y2="110" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="82" y1="112" x2="80" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="88" y1="112" x2="87" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="93" y1="114" x2="92" y2="109" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse class="av-lid av-lid-l" cx="84" cy="122" rx="9.5" ry="9" fill="#7A4520"/>
+              </g>
+
+              <!-- === RIGHT EYE (with gold glam makeup) === -->
+              <g class="av-eye">
+                <!-- Gold eyeshadow -->
+                <ellipse cx="116" cy="119" rx="11" ry="6" fill="#D4A030" opacity="0.45"/>
+                <ellipse cx="116" cy="122" rx="9.5" ry="9" fill="white"/>
+                <ellipse cx="116" cy="123" rx="5.5" ry="6" fill="#1A0A05"/>
+                <circle  cx="114" cy="120" r="2.2"         fill="white"/>
+                <path d="M106.5,116 Q116,111 125.5,116" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <line x1="109" y1="115" x2="106" y2="110" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="114" y1="112" x2="112" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="120" y1="112" x2="119" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="125" y1="114" x2="124" y2="109" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse class="av-lid av-lid-r" cx="116" cy="122" rx="9.5" ry="9" fill="#7A4520"/>
+              </g>
+
+              <!-- Eyebrows (elegant arched) -->
+              <path d="M74,110 Q84,104 93,108" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M107,108 Q116,104 126,110" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Nose -->
+              <path d="M100,134 Q97,142 93,145 Q100,147 107,145 Q103,142 100,134" fill="#4A2008" opacity="0.5"/>
+
+              <!-- === MOUTH === -->
+              <!-- Resting joyful smile -->
+              <path class="av-smile" d="M87,153 Q100,164 113,153" stroke="#8B2030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Singing mouth (animated) -->
+              <g class="av-sing-mouth">
+                <ellipse cx="100" cy="157" rx="13" ry="9"  fill="#5A1020"/>
+                <ellipse cx="100" cy="153" rx="11" ry="5"  fill="white"/>
+                <path d="M87,152 Q93,147 100,149 Q107,147 113,152" fill="#D4405A"/>
+                <path d="M87,155 Q100,164 113,155" fill="#C42845"/>
+              </g>
+
+              <!-- Cheek blush -->
+              <ellipse cx="70"  cy="134" rx="12" ry="7" fill="#E07050" opacity="0.22"/>
+              <ellipse cx="130" cy="134" rx="12" ry="7" fill="#E07050" opacity="0.22"/>
+
+              <!-- === MULTI-STRAND EMERALD NECKLACE === -->
+              <!-- Chain strand 1 (outermost) -->
+              <path d="M82,175 Q100,168 118,175" stroke="#E8C840" stroke-width="1.5" fill="none"/>
+              <!-- Chain strand 2 -->
+              <path d="M85,178 Q100,172 115,178" stroke="#E8C840" stroke-width="1.2" fill="none"/>
+              <!-- Chain strand 3 (innermost) -->
+              <path d="M88,181 Q100,176 112,181" stroke="#E8C840" stroke-width="1" fill="none"/>
+              <!-- Pendant drop chain -->
+              <line x1="100" y1="176" x2="100" y2="185" stroke="#E8C840" stroke-width="1.5"/>
+              <!-- Large emerald pendant -->
+              <ellipse cx="100" cy="190" rx="9"   ry="11"  fill="#E8C840"/>
+              <ellipse cx="100" cy="190" rx="5.5" ry="7.5" fill="#50C878"/>
+              <ellipse cx="100" cy="188" rx="2.5" ry="3"   fill="#AAFFD0" opacity="0.7"/>
+              <!-- Small gems on chain -->
+              <circle cx="90"  cy="177" r="2"   fill="#50C878"/>
+              <circle cx="110" cy="177" r="2"   fill="#50C878"/>
+              <circle cx="86"  cy="175" r="1.5" fill="#E8C840"/>
+              <circle cx="114" cy="175" r="1.5" fill="#E8C840"/>
+
+              <!-- Gold bracelets on raised arm -->
+              <ellipse cx="157" cy="172" rx="7" ry="5" fill="none" stroke="#E8C840" stroke-width="2.5" transform="rotate(-22,157,172)"/>
+              <ellipse cx="159" cy="165" rx="7" ry="5" fill="none" stroke="#E8C840" stroke-width="2"   transform="rotate(-26,159,165)" opacity="0.7"/>
+
+              <!-- === BLUE SINGING BIRD (perched on raised right hand) === -->
+              <g class="av-bird">
+                <!-- Tail feathers -->
+                <path d="M153,153 Q146,159 148,164 Q154,162 155,153 Z" fill="#2A7ABE"/>
+                <!-- Body -->
+                <ellipse cx="162" cy="148" rx="12" ry="8" fill="#4DA6E8"/>
+                <!-- Wing -->
+                <path d="M153,146 Q147,137 154,133 Q158,140 158,148 Z" fill="#3A90D0"/>
+                <path d="M152,148 Q145,141 151,135 Q155,139 157,148 Z" fill="#2A7ABE" opacity="0.75"/>
+                <!-- Wing highlight -->
+                <path d="M155,145 Q157,139 160,137" stroke="#6BB8F0" stroke-width="1" fill="none" opacity="0.7"/>
+                <!-- Head -->
+                <circle cx="170" cy="143" r="7" fill="#5BB8F5"/>
+                <!-- Open beak (singing!) -->
+                <path d="M176,142 L182,140 L181,145 Z" fill="#FF8C00"/>
+                <!-- Eye -->
+                <circle cx="172" cy="141" r="2"   fill="white"/>
+                <circle cx="172.5" cy="141" r="1.1" fill="#1A0A05"/>
+              </g>
+
+              <!-- === SPARKLES === -->
+              <g class="av-sparkles">
+                <path d="M136,58 L138,53 L140,58 L138,63 Z" fill="#FFE566" opacity="0.9"/>
+                <path d="M62,63 L64,58 L66,63 L64,68 Z"    fill="#FFE566" opacity="0.85"/>
+                <circle cx="156" cy="88"  r="3"   fill="#FFE566" opacity="0.6"/>
+                <line x1="158" y1="86" x2="161" y2="83" stroke="#FFE566" stroke-width="1" opacity="0.6"/>
+                <line x1="156" y1="86" x2="153" y2="83" stroke="#FFE566" stroke-width="1" opacity="0.6"/>
+                <circle cx="40"  cy="94"  r="2.5" fill="#FFE566" opacity="0.55"/>
+                <circle cx="172" cy="118" r="2"   fill="#FFE566" opacity="0.5"/>
+                <circle cx="28"  cy="148" r="1.5" fill="#FFE566" opacity="0.45"/>
+                <circle cx="187" cy="134" r="2"   fill="#FFE566" opacity="0.55"/>
+                <line x1="189" y1="132" x2="191" y2="130" stroke="#FFE566" stroke-width="1" opacity="0.55"/>
+              </g>
+
+            </g><!-- end av-figure -->
+          </svg>
+        </div><!-- end avatar-stage -->
+
+        <!-- Text + controls -->
+        <div class="avatar-text-side">
+          <p class="section-eyebrow">The Adventures of</p>
+          <h2 class="section-title">Princess Lola Sings</h2>
+          <p class="avatar-intro">Meet Princess Lola — the spirited, joyful heroine at the heart of Jacqueline's enchanting series. Press play to watch her sing, and see if even her little blue bird joins in!</p>
+          <p class="avatar-tagline">A kingdom of magic. A friendship beyond dreams.<br>A princess destined for greatness.</p>
+          <button class="btn btn-primary avatar-btn" id="avatar-toggle" aria-pressed="false">
+            <span class="avatar-btn-icon" aria-hidden="true">&#9654;</span>
+            <span class="avatar-btn-text">Play Welcome</span>
+          </button>
+          <a href="avatar.html" class="btn btn-ghost avatar-full-link">&#10024; Full Experience</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKS ===== -->
+  <section class="section books-section" id="books">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">My Work</p>
+        <h2 class="section-title">Books &amp; Writings</h2>
+        <p class="section-subtitle">Each book is a labour of love — a world crafted with care, waiting to be discovered.</p>
+      </div>
+      <div class="books-grid">
+
+        <article class="book-card featured">
+          <div class="book-cover">
+            <div class="book-spine"></div>
+            <div class="book-face">
+              <span class="book-label">Latest Release</span>
+              <h3 class="book-title-cover">Threads of Tomorrow</h3>
+              <p class="book-author-cover">Jacqueline A. Williams</p>
+            </div>
+          </div>
+          <div class="book-info">
+            <span class="book-badge">New Release</span>
+            <h3 class="book-title">Threads of Tomorrow</h3>
+            <p class="book-genre">Contemporary Fiction</p>
+            <p class="book-description">A sweeping story about three generations of women whose lives are woven together by secrets, sacrifices, and an unbreakable bond of love. A testament to resilience, belonging, and the stories we pass down through time.</p>
+            <div class="book-actions">
+              <a href="#contact" class="btn btn-primary btn-sm">Order Now</a>
+              <a href="#" class="btn btn-ghost btn-sm">Read Excerpt</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover book-cover--sm">
+            <div class="book-spine"></div>
+            <div class="book-face book-face--alt1">
+              <h3 class="book-title-cover">Where the River Bends</h3>
+            </div>
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">Where the River Bends</h3>
+            <p class="book-genre">Literary Fiction</p>
+            <p class="book-description">A quiet, luminous novel about homecoming, forgiveness, and the landscapes that shape who we become.</p>
+            <a href="#contact" class="btn btn-outline btn-sm">Learn More</a>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover book-cover--sm">
+            <div class="book-spine"></div>
+            <div class="book-face book-face--alt2">
+              <h3 class="book-title-cover">The Quiet Season</h3>
+            </div>
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">The Quiet Season</h3>
+            <p class="book-genre">Short Story Collection</p>
+            <p class="book-description">Eighteen intimate stories about ordinary moments — and the extraordinary grace hidden inside them.</p>
+            <a href="#contact" class="btn btn-outline btn-sm">Learn More</a>
+          </div>
+        </article>
+
+        <article class="book-card">
+          <div class="book-cover book-cover--sm">
+            <div class="book-spine"></div>
+            <div class="book-face book-face--alt3">
+              <h3 class="book-title-cover">Letters to the Light</h3>
+            </div>
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">Letters to the Light</h3>
+            <p class="book-genre">Poetry</p>
+            <p class="book-description">A debut poetry collection exploring grief, hope, and the tender act of choosing joy again and again.</p>
+            <a href="#contact" class="btn btn-outline btn-sm">Learn More</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-image-wrap">
+        <div class="about-photo-placeholder">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" aria-label="Author photo placeholder">
+            <rect width="200" height="220" fill="#E8E0D8" rx="4"/>
+            <circle cx="100" cy="85" r="42" fill="#C9B8A8"/>
+            <ellipse cx="100" cy="190" rx="60" ry="40" fill="#C9B8A8"/>
+          </svg>
+          <p class="photo-caption">Jacqueline A. Williams</p>
+        </div>
+        <div class="about-quote-badge">
+          <blockquote>"Every story is a bridge between one heart and another."</blockquote>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-eyebrow">About Me</p>
+        <h2 class="section-title">A Story Behind the Stories</h2>
+        <p>Hello, and welcome. I'm Jacqueline A. Williams — author, dreamer, and lifelong lover of the written word. My writing has always been rooted in the belief that every person carries a story worth telling, and that literature has the power to make us feel less alone.</p>
+        <p>Born and raised with a deep appreciation for family, community, and the quiet magic of everyday life, I draw inspiration from the rich tapestry of human experience. My books explore themes of identity, love, generational bonds, and the courage it takes to begin again.</p>
+        <p>When I'm not writing, you'll find me with a cup of tea, a well-worn novel, or making memories with the people who mean the most to me. I believe in warmth, in honesty, and in the transformative power of a well-told tale.</p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <strong>4</strong>
+            <span>Published Works</span>
+          </div>
+          <div class="highlight-item">
+            <strong>10+</strong>
+            <span>Years Writing</span>
+          </div>
+          <div class="highlight-item">
+            <strong>Thousands</strong>
+            <span>of Readers Reached</span>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Say Hello</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG ===== -->
+  <section class="section blog-section" id="blog">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Words &amp; Thoughts</p>
+        <h2 class="section-title">From the Blog</h2>
+        <p class="section-subtitle">Reflections on writing, reading, creativity, and the beautiful mess of being human.</p>
+      </div>
+      <div class="blog-grid">
+
+        <article class="blog-card blog-card--featured">
+          <div class="blog-card-meta">
+            <time datetime="2026-05-20">May 20, 2026</time>
+            <span class="blog-tag">On Writing</span>
+          </div>
+          <h3 class="blog-card-title">Why I Write About Women Who Choose Themselves</h3>
+          <p class="blog-card-excerpt">There's a moment in every woman's story — a crossroads, a held breath, a quiet revolution. I've always been drawn to writing about that exact moment, and what comes after...</p>
+          <a href="#" class="blog-read-more">Read More <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-meta">
+            <time datetime="2026-04-10">April 10, 2026</time>
+            <span class="blog-tag">Reading Life</span>
+          </div>
+          <h3 class="blog-card-title">Five Books That Changed the Way I See the World</h3>
+          <p class="blog-card-excerpt">Some books leave you different than they found you. Here are five that quietly rewired my understanding of people, place, and possibility...</p>
+          <a href="#" class="blog-read-more">Read More <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-card-meta">
+            <time datetime="2026-03-02">March 2, 2026</time>
+            <span class="blog-tag">Creative Life</span>
+          </div>
+          <h3 class="blog-card-title">Finding the Story in the Stillness</h3>
+          <p class="blog-card-excerpt">Every writer I know has wrestled with silence. That blank page, that empty afternoon. Here's what I've learned about trusting the quiet...</p>
+          <a href="#" class="blog-read-more">Read More <span aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT / NEWSLETTER ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+
+      <div class="contact-info">
+        <p class="section-eyebrow">Let's Connect</p>
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Whether you'd like to chat about books, invite me to speak, or simply share how a story touched you — I'd love to hear from you. Every message is read and treasured.</p>
+        <ul class="contact-links">
+          <li>
+            <span class="contact-icon" aria-hidden="true">✉</span>
+            <a href="mailto:hello@jacquelinewilliams.com">hello@jacquelinewilliams.com</a>
+          </li>
+          <li>
+            <span class="contact-icon" aria-hidden="true">◈</span>
+            <span>Available for speaking engagements &amp; book clubs</span>
+          </li>
+        </ul>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram" class="social-link">Instagram</a>
+          <a href="#" aria-label="Twitter / X" class="social-link">Twitter</a>
+          <a href="#" aria-label="Facebook" class="social-link">Facebook</a>
+          <a href="#" aria-label="Goodreads" class="social-link">Goodreads</a>
+        </div>
+      </div>
+
+      <div class="newsletter-card">
+        <div class="newsletter-inner">
+          <h3 class="newsletter-title">Join the Circle</h3>
+          <p class="newsletter-body">Sign up for my newsletter and receive updates on new releases, exclusive excerpts, reading recommendations, and a little warmth delivered to your inbox.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="form-group">
+              <label for="nl-name">Your Name</label>
+              <input type="text" id="nl-name" name="name" placeholder="Jacqueline" autocomplete="given-name" required />
+            </div>
+            <div class="form-group">
+              <label for="nl-email">Email Address</label>
+              <input type="email" id="nl-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Subscribe — It's Free</button>
+            <p class="form-note">No spam, ever. Unsubscribe any time.</p>
+          </form>
+          <div class="form-success" id="form-success" aria-live="polite" hidden>
+            <p>Thank you! Welcome to the circle. ✨</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-name">Jacqueline A. Williams</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#books">Books</a>
+        <a href="#about">About</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Jacqueline A. Williams. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Princess Lola — Singing Avatar | Jacqueline Williams</title>
+  <meta name="description" content="Meet Princess Lola, the singing princess from Jacqueline Williams' enchanting adventure series."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:     #E8C840;
+      --gold-lt:  #FFE566;
+      --emerald:  #50C878;
+      --pink:     #FF6B9E;
+      --lime:     #C6E537;
+      --night:    #0D0220;
+    }
+
+    /* ============================================================
+       BASE / BACKGROUND
+       ============================================================ */
+    body {
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(180deg,
+        #080118 0%,
+        #1A0640 18%,
+        #2D1070 44%,
+        #3A1888 60%,
+        #2A1060 80%,
+        #12022E 100%
+      );
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       STARS
+       ============================================================ */
+    .star {
+      position: fixed;
+      border-radius: 50%;
+      background: #fff;
+      pointer-events: none;
+      z-index: 0;
+      animation: star-twinkle 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes star-twinkle {
+      from { opacity: 0.15; transform: scale(0.75); }
+      to   { opacity: 1;    transform: scale(1.3);  }
+    }
+
+    /* ============================================================
+       FLOATING GOLDEN LIGHTS
+       ============================================================ */
+    .flt-light {
+      position: fixed;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: light-float 7s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes light-float {
+      0%   { opacity: 0;   transform: translateY(0)      scale(0.5); }
+      18%  { opacity: 0.9; }
+      80%  { opacity: 0.4; }
+      100% { opacity: 0;   transform: translateY(-130px) scale(1.6); }
+    }
+
+    /* ============================================================
+       CASTLE SILHOUETTE
+       ============================================================ */
+    .castle-wrap {
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+    }
+    .castle-wrap svg { width: 100%; display: block; }
+
+    /* ============================================================
+       FLORAL VINES
+       ============================================================ */
+    .floral {
+      position: fixed;
+      bottom: 60px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.55;
+    }
+    .floral-l { left: 0; }
+    .floral-r { right: 0; transform: scaleX(-1); }
+    .floral svg { width: clamp(80px, 12vw, 140px); height: auto; }
+
+    /* ============================================================
+       PAGE LAYOUT
+       ============================================================ */
+    .page-wrap {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    /* ---- Header ---- */
+    .page-header {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.875rem;
+      border-bottom: 1px solid rgba(232,200,64,0.18);
+      margin-bottom: 1.25rem;
+    }
+
+    .presented-by {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .back-link {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--gold-lt); }
+
+    /* ---- Title ---- */
+    .title-block {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.5vw, 1.125rem);
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+
+    .title-main {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 8vw, 3.25rem);
+      font-weight: 700;
+      background: linear-gradient(130deg, #C8A020 0%, #FFE566 45%, #E8C840 70%, #C09010 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.05;
+    }
+
+    /* ============================================================
+       AVATAR STAGE
+       ============================================================ */
+    .avatar-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      width: 100%;
+      max-width: 400px;
+      height: 370px;
+      margin: 0 auto 0.25rem;
+    }
+
+    .avatar-svg {
+      width: 100%;
+      max-width: 285px;
+      height: auto;
+      filter:
+        drop-shadow(0 14px 40px rgba(60,20,140,0.55))
+        drop-shadow(0 0  70px rgba(196,130,154,0.18));
+    }
+
+    /* ---- Speech bubble ---- */
+    .speech-bubble {
+      position: absolute;
+      top: 28px;
+      right: 2px;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232,200,64,0.4);
+      border-radius: 18px 18px 18px 4px;
+      padding: 0.6rem 1rem;
+      min-width: 148px;
+      max-width: 175px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -9px; left: 18px;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 9px solid rgba(232,200,64,0.4);
+    }
+
+    .lyric-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--gold-lt);
+      line-height: 1.5;
+      display: block;
+      transition: opacity 0.3s;
+    }
+
+    .avatar-stage.singing .speech-bubble { opacity: 1; }
+
+    /* ---- Musical notes ---- */
+    .mnote {
+      position: absolute;
+      font-size: 1.5rem;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .mnote-1 { bottom: 185px; left: 28%; }
+    .mnote-2 { bottom: 162px; left: 57%; }
+    .mnote-3 { bottom: 173px; left: 16%; }
+    .mnote-4 { bottom: 148px; left: 67%; }
+
+    .avatar-stage.singing .mnote-1 { animation: mnote-rise 2.1s ease-out 0s    infinite; }
+    .avatar-stage.singing .mnote-2 { animation: mnote-rise 2.1s ease-out 0.52s infinite; }
+    .avatar-stage.singing .mnote-3 { animation: mnote-rise 2.1s ease-out 1.05s infinite; }
+    .avatar-stage.singing .mnote-4 { animation: mnote-rise 2.1s ease-out 1.57s infinite; }
+
+    @keyframes mnote-rise {
+      0%   { opacity: 0;   transform: translateY(0)    scale(0.75); }
+      12%  { opacity: 1; }
+      85%  { opacity: 0.7; }
+      100% { opacity: 0;   transform: translateY(-92px) scale(1.1); }
+    }
+
+    /* ============================================================
+       AVATAR ANIMATIONS
+       ============================================================ */
+
+    /* Body sway */
+    .av-figure { transform-box: fill-box; transform-origin: 50% 100%; }
+    .avatar-stage.singing .av-figure { animation: av-sway 1.7s ease-in-out infinite; }
+    @keyframes av-sway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50%       { transform: rotate(2.5deg);  }
+    }
+
+    /* Eye blink (always on) */
+    .av-lid { transform-box: fill-box; transform-origin: 50% 0%; transform: scaleY(0); }
+    .av-lid-l { animation: av-blink 5.2s ease-in-out 0s    infinite; }
+    .av-lid-r { animation: av-blink 5.2s ease-in-out 0.07s infinite; }
+    @keyframes av-blink {
+      0%, 88%, 100% { transform: scaleY(0); }
+      93%            { transform: scaleY(1); }
+    }
+
+    /* Mouth */
+    .av-smile { transition: opacity 0.18s; }
+    .avatar-stage.singing .av-smile { opacity: 0; }
+
+    .av-sing-mouth { transform-box: fill-box; transform-origin: 50% 0%; }
+    .avatar-stage:not(.singing) .av-sing-mouth { transform: scaleY(0); }
+    .avatar-stage.singing .av-sing-mouth { animation: mouth-sing 0.65s ease-in-out infinite alternate; }
+    @keyframes mouth-sing {
+      from { transform: scaleY(0.05); }
+      to   { transform: scaleY(1);    }
+    }
+
+    /* Bird */
+    .av-bird { transform-box: fill-box; transform-origin: 50% 50%; }
+    .avatar-stage.singing .av-bird { animation: bird-bob 0.9s ease-in-out infinite alternate; }
+    @keyframes bird-bob {
+      from { transform: translateY(0)    rotate(-6deg); }
+      to   { transform: translateY(-5px) rotate(6deg);  }
+    }
+
+    /* Sparkles */
+    .av-sparkles { transform-box: fill-box; }
+    .avatar-stage.singing .av-sparkles { animation: sparkle-twinkle 1.6s ease-in-out infinite alternate; }
+    @keyframes sparkle-twinkle {
+      from { opacity: 0.35; }
+      to   { opacity: 1; }
+    }
+
+    /* Crown pulse */
+    .av-crown { transform-box: fill-box; transform-origin: 50% 100%; }
+    .avatar-stage.singing .av-crown { animation: crown-pulse 2.4s ease-in-out infinite alternate; }
+    @keyframes crown-pulse {
+      from { transform: scale(1);    opacity: 0.9; }
+      to   { transform: scale(1.05); opacity: 1;   }
+    }
+
+    /* ============================================================
+       CONTROLS
+       ============================================================ */
+    .controls { text-align: center; margin-bottom: 1rem; }
+
+    .sing-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2.4rem;
+      background: linear-gradient(135deg, #E8C840 0%, #C8A020 100%);
+      color: #1A0640;
+      border: none;
+      border-radius: 60px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 4px 22px rgba(232,200,64,0.38), 0 0 50px rgba(232,200,64,0.12);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.25s;
+    }
+
+    .sing-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 30px rgba(232,200,64,0.5), 0 0 70px rgba(232,200,64,0.2);
+    }
+
+    .sing-btn:active { transform: scale(0.97); }
+
+    .sing-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #FF6B9E 0%, #C04070 100%);
+      color: #fff;
+      box-shadow: 0 4px 22px rgba(255,107,158,0.4);
+    }
+
+    .btn-icon { font-size: 0.85rem; line-height: 1; }
+
+    /* ============================================================
+       TAGLINE
+       ============================================================ */
+    .page-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.8rem, 2vw, 0.9375rem);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    .tagline-dot { margin: 0 0.5rem; color: var(--gold); opacity: 0.6; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 520px) {
+      .avatar-stage { height: 290px; }
+      .avatar-svg   { max-width: 220px; }
+      .title-main   { font-size: 2.1rem; }
+      .speech-bubble { right: -8px; min-width: 130px; }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      .av-figure, .av-lid-l, .av-lid-r, .av-sing-mouth,
+      .av-bird, .av-sparkles, .av-crown, .mnote,
+      .star, .flt-light { animation: none !important; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stars -->
+  <div id="stars-wrap" aria-hidden="true"></div>
+
+  <!-- Floating lights -->
+  <div id="lights-wrap" aria-hidden="true"></div>
+
+  <!-- Castle silhouette -->
+  <div class="castle-wrap" aria-hidden="true">
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+      <!-- Ground fill -->
+      <rect x="0" y="190" width="800" height="10" fill="#0D0220"/>
+      <!-- Connecting walls -->
+      <rect x="88"  y="158" width="136" height="34" fill="#140430"/>
+      <rect x="576" y="158" width="136" height="34" fill="#140430"/>
+      <!-- Far-left minor tower -->
+      <rect x="54"  y="128" width="38" height="64" fill="#110328"/>
+      <rect x="47"  y="116" width="52" height="14" fill="#110328"/>
+      <rect x="47"  y="103" width="12" height="14" fill="#110328"/>
+      <rect x="65"  y="103" width="12" height="14" fill="#110328"/>
+      <rect x="83"  y="103" width="12" height="14" fill="#110328"/>
+      <!-- Far-right minor tower -->
+      <rect x="708" y="128" width="38" height="64" fill="#110328"/>
+      <rect x="701" y="116" width="52" height="14" fill="#110328"/>
+      <rect x="701" y="103" width="12" height="14" fill="#110328"/>
+      <rect x="719" y="103" width="12" height="14" fill="#110328"/>
+      <rect x="737" y="103" width="12" height="14" fill="#110328"/>
+      <!-- Left main tower -->
+      <rect x="218" y="74"  width="72" height="118" fill="#1A0540"/>
+      <rect x="208" y="60"  width="92" height="18"  fill="#1A0540"/>
+      <rect x="208" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <rect x="228" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <rect x="248" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <rect x="268" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <!-- Left tower window -->
+      <rect x="244" y="96"  width="30" height="44"  rx="15" fill="#FFD700" opacity="0.16"/>
+      <!-- Right main tower -->
+      <rect x="510" y="74"  width="72" height="118" fill="#1A0540"/>
+      <rect x="500" y="60"  width="92" height="18"  fill="#1A0540"/>
+      <rect x="500" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <rect x="520" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <rect x="540" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <rect x="560" y="46"  width="14" height="16"  fill="#1A0540"/>
+      <!-- Right tower window -->
+      <rect x="526" y="96"  width="30" height="44"  rx="15" fill="#FFD700" opacity="0.16"/>
+      <!-- Main building body -->
+      <rect x="290" y="98"  width="220" height="94" fill="#1A0540"/>
+      <!-- Main gate archway -->
+      <path d="M356,192 L356,148 Q400,126 444,148 L444,192 Z" fill="#0A0220"/>
+      <!-- Body windows -->
+      <rect x="304" y="112" width="34" height="44" rx="17" fill="#FFD700" opacity="0.13"/>
+      <rect x="462" y="112" width="34" height="44" rx="17" fill="#FFD700" opacity="0.13"/>
+      <!-- Center tall tower -->
+      <rect x="354" y="28"  width="92" height="72"  fill="#120430"/>
+      <rect x="344" y="14"  width="112" height="18" fill="#120430"/>
+      <rect x="344" y="0"   width="14" height="16"  fill="#120430"/>
+      <rect x="364" y="0"   width="14" height="16"  fill="#120430"/>
+      <rect x="384" y="0"   width="14" height="16"  fill="#120430"/>
+      <rect x="404" y="0"   width="14" height="16"  fill="#120430"/>
+      <rect x="424" y="0"   width="14" height="16"  fill="#120430"/>
+      <rect x="444" y="0"   width="14" height="16"  fill="#120430"/>
+      <!-- Center tower rose window -->
+      <circle cx="400" cy="60" r="18" fill="#FFD700" opacity="0.14"/>
+      <circle cx="400" cy="60" r="10" fill="#FFD700" opacity="0.1"/>
+      <!-- Flag -->
+      <line x1="400" y1="0" x2="400" y2="-24" stroke="#E8C840" stroke-width="2.5"/>
+      <path d="M400,-24 L426,-15 L400,-6 Z" fill="#E8C840"/>
+    </svg>
+  </div>
+
+  <!-- Left floral vine -->
+  <div class="floral floral-l" aria-hidden="true">
+    <svg viewBox="0 0 80 260" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40,260 Q30,220 35,180 Q40,140 28,100 Q20,70 30,40" stroke="#9B4070" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="28" cy="42" r="12" fill="#C4527A" opacity="0.8"/>
+      <circle cx="25" cy="28" r="8"  fill="#FF6B9E" opacity="0.7"/>
+      <circle cx="38" cy="20" r="10" fill="#C4527A" opacity="0.75"/>
+      <circle cx="35" cy="105" r="10" fill="#9B3D60" opacity="0.7"/>
+      <circle cx="22" cy="98"  r="7"  fill="#FF6B9E" opacity="0.6"/>
+      <circle cx="46" cy="92"  r="8"  fill="#C4527A" opacity="0.65"/>
+      <circle cx="38" cy="182" r="9"  fill="#9B3D60" opacity="0.65"/>
+      <circle cx="25" cy="175" r="6"  fill="#FF6B9E" opacity="0.55"/>
+      <!-- Leaves -->
+      <ellipse cx="18" cy="140" rx="10" ry="5" fill="#2D8050" opacity="0.6" transform="rotate(-30,18,140)"/>
+      <ellipse cx="50" cy="120" rx="10" ry="5" fill="#2D8050" opacity="0.55" transform="rotate(20,50,120)"/>
+      <ellipse cx="20" cy="220" rx="10" ry="5" fill="#2D8050" opacity="0.5" transform="rotate(-15,20,220)"/>
+    </svg>
+  </div>
+
+  <!-- Right floral vine -->
+  <div class="floral floral-r" aria-hidden="true">
+    <svg viewBox="0 0 80 260" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40,260 Q30,220 35,180 Q40,140 28,100 Q20,70 30,40" stroke="#9B4070" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="28" cy="42" r="12" fill="#C4527A" opacity="0.8"/>
+      <circle cx="25" cy="28" r="8"  fill="#FF6B9E" opacity="0.7"/>
+      <circle cx="38" cy="20" r="10" fill="#C4527A" opacity="0.75"/>
+      <circle cx="35" cy="105" r="10" fill="#9B3D60" opacity="0.7"/>
+      <circle cx="22" cy="98"  r="7"  fill="#FF6B9E" opacity="0.6"/>
+      <circle cx="46" cy="92"  r="8"  fill="#C4527A" opacity="0.65"/>
+      <circle cx="38" cy="182" r="9"  fill="#9B3D60" opacity="0.65"/>
+      <circle cx="25" cy="175" r="6"  fill="#FF6B9E" opacity="0.55"/>
+      <ellipse cx="18" cy="140" rx="10" ry="5" fill="#2D8050" opacity="0.6" transform="rotate(-30,18,140)"/>
+      <ellipse cx="50" cy="120" rx="10" ry="5" fill="#2D8050" opacity="0.55" transform="rotate(20,50,120)"/>
+      <ellipse cx="20" cy="220" rx="10" ry="5" fill="#2D8050" opacity="0.5" transform="rotate(-15,20,220)"/>
+    </svg>
+  </div>
+
+  <!-- Page content -->
+  <div class="page-wrap">
+
+    <!-- Header -->
+    <header class="page-header">
+      <p class="presented-by">Jacqueline Williams</p>
+      <a href="index.html" class="back-link">← Back to Site</a>
+    </header>
+
+    <!-- Title -->
+    <div class="title-block">
+      <p class="title-sub">The Adventures of</p>
+      <h1 class="title-main">Princess Lola</h1>
+    </div>
+
+    <!-- Avatar stage -->
+    <div class="avatar-stage" id="avatar-stage">
+      <span class="mnote mnote-1" aria-hidden="true">♪</span>
+      <span class="mnote mnote-2" aria-hidden="true">♫</span>
+      <span class="mnote mnote-3" aria-hidden="true">♩</span>
+      <span class="mnote mnote-4" aria-hidden="true">♬</span>
+
+      <!-- Speech bubble -->
+      <div class="speech-bubble" aria-live="polite" aria-atomic="true">
+        <span class="lyric-text" id="lyric-text"></span>
+      </div>
+
+      <!-- Princess Lola SVG -->
+      <svg class="avatar-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated singing avatar of Princess Lola">
+        <defs>
+          <radialGradient id="pg-floor" cx="50%" cy="90%" r="55%">
+            <stop offset="0%" stop-color="#E8C840" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8C840" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="pg-aura" cx="50%" cy="55%" r="50%">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="100" cy="165" rx="90" ry="128" fill="url(#pg-aura)"/>
+        <ellipse cx="100" cy="290" rx="68"  ry="12"  fill="url(#pg-floor)"/>
+
+        <g class="av-figure">
+
+          <!-- Lime-green skirt -->
+          <path d="M50,214 Q28,252 16,291 L184,291 Q172,252 150,214 Z" fill="#C6E537"/>
+          <path d="M58,220 Q40,254 33,280 L167,280 Q160,254 142,220 Z" fill="#D4F044" opacity="0.65"/>
+          <path d="M70,228 Q58,255 55,271 L145,271 Q142,255 130,228 Z" fill="#E8F880" opacity="0.55"/>
+          <!-- Pink organza overlay -->
+          <path d="M50,214 Q30,250 20,288 L180,288 Q170,250 150,214 Z" fill="#FF6B9E" opacity="0.28"/>
+          <!-- Skirt centre shimmer -->
+          <path d="M88,218 Q84,245 82,268 L118,268 Q116,245 112,218 Z" fill="#F0FF90" opacity="0.3"/>
+
+          <!-- Lime bodice -->
+          <path d="M63,178 Q62,213 66,216 Q100,228 134,216 Q138,213 137,178 Q117,170 100,172 Q83,170 63,178 Z" fill="#C6E537"/>
+          <!-- Bodice ruching lines -->
+          <path d="M97,178 Q99,196 100,213 Q101,196 103,178" stroke="#B5D420" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <path d="M93,179 Q95,197 96,214 Q97,197 98,180" stroke="#B5D420" stroke-width="1"   fill="none" opacity="0.5"/>
+          <path d="M107,179 Q104,197 103,214 Q104,197 106,180" stroke="#B5D420" stroke-width="1" fill="none" opacity="0.5"/>
+          <!-- Sweetheart neckline -->
+          <path d="M63,178 Q83,190 100,186 Q117,190 137,178" fill="#B5D420"/>
+          <!-- Gold neckline trim -->
+          <path d="M63,178 Q83,171 100,174 Q117,171 137,178" stroke="#E8C840" stroke-width="2" fill="none"/>
+          <!-- Gold embellishment dots -->
+          <circle cx="100" cy="194" r="3.5" fill="#E8C840"/>
+          <circle cx="88"  cy="200" r="2.5" fill="#E8C840"/>
+          <circle cx="112" cy="200" r="2.5" fill="#E8C840"/>
+          <circle cx="100" cy="207" r="2"   fill="#E8C840"/>
+          <!-- Pink waist sash -->
+          <path d="M63,213 Q100,222 137,213 Q137,218 134,216 Q100,228 66,216 Q63,218 63,213 Z" fill="#FF6B9E" opacity="0.6"/>
+          <!-- Gold waist trim -->
+          <path d="M66,216 Q100,228 134,216" stroke="#E8C840" stroke-width="2" fill="none"/>
+
+          <!-- Pink poofy sleeves -->
+          <ellipse cx="50"  cy="193" rx="25" ry="18" fill="#FF6B9E"/>
+          <ellipse cx="41"  cy="198" rx="15" ry="11" fill="#FF8BB5"/>
+          <ellipse cx="150" cy="193" rx="25" ry="18" fill="#FF6B9E"/>
+          <ellipse cx="159" cy="198" rx="15" ry="11" fill="#FF8BB5"/>
+
+          <!-- Arms -->
+          <path d="M52,207 C38,218 32,230 34,242"   stroke="#6B3A15" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="243" rx="8" ry="6.5" fill="#7A4520"/>
+          <path d="M148,207 C160,194 168,180 164,165" stroke="#6B3A15" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <ellipse cx="163" cy="163" rx="9" ry="7"   fill="#7A4520" transform="rotate(-18,163,163)"/>
+
+          <!-- Neck -->
+          <rect x="88" y="172" width="24" height="20" rx="11" fill="#7A4520"/>
+
+          <!-- Head -->
+          <ellipse cx="100" cy="136" rx="40" ry="44" fill="#7A4520"/>
+
+          <!-- Hair updo -->
+          <ellipse cx="100" cy="96"  rx="37" ry="27" fill="#1A0A05"/>
+          <ellipse cx="100" cy="87"  rx="24" ry="17" fill="#2A1008"/>
+          <ellipse cx="64"  cy="118" rx="14" ry="23" fill="#1A0A05"/>
+          <ellipse cx="136" cy="118" rx="14" ry="23" fill="#1A0A05"/>
+          <path d="M64,116 Q57,132 59,148 Q61,156 66,153"   stroke="#1A0A05" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M136,116 Q143,132 141,148 Q139,156 134,153" stroke="#1A0A05" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <ellipse cx="87" cy="83" rx="14" ry="9" fill="#321208" opacity="0.5"/>
+
+          <!-- Gold tiara -->
+          <g class="av-crown">
+            <rect x="71" y="75" width="58" height="9" rx="3" fill="#E8C840"/>
+            <rect x="71" y="75" width="58" height="3" rx="1.5" fill="#FFE580" opacity="0.55"/>
+            <polygon points="76,75 80,61 84,75"    fill="#E8C840"/>
+            <polygon points="88,75 92,57 96,75"    fill="#E8C840"/>
+            <polygon points="97,75 100,52 103,75"  fill="#E8C840"/>
+            <polygon points="104,75 108,57 112,75" fill="#E8C840"/>
+            <polygon points="116,75 120,61 124,75" fill="#E8C840"/>
+            <ellipse cx="100" cy="54" rx="5"   ry="6"   fill="#50C878"/>
+            <ellipse cx="100" cy="53" rx="3"   ry="3.5" fill="#A0FFCA" opacity="0.6"/>
+            <ellipse cx="92"  cy="59" rx="3.5" ry="4"   fill="#50C878"/>
+            <ellipse cx="108" cy="59" rx="3.5" ry="4"   fill="#50C878"/>
+            <circle  cx="80"  cy="64" r="2.5"            fill="#50C878"/>
+            <circle  cx="120" cy="64" r="2.5"            fill="#50C878"/>
+          </g>
+
+          <!-- Ears -->
+          <ellipse cx="60"  cy="132" rx="6" ry="8" fill="#694018"/>
+          <ellipse cx="140" cy="132" rx="6" ry="8" fill="#694018"/>
+          <!-- Gold drop earrings -->
+          <line x1="60"  y1="140" x2="60"  y2="150" stroke="#E8C840" stroke-width="2"/>
+          <ellipse cx="60"  cy="153" rx="5" ry="6.5" fill="#E8C840"/>
+          <ellipse cx="60"  cy="154" rx="3" ry="4"   fill="#50C878"/>
+          <line x1="140" y1="140" x2="140" y2="150" stroke="#E8C840" stroke-width="2"/>
+          <ellipse cx="140" cy="153" rx="5" ry="6.5" fill="#E8C840"/>
+          <ellipse cx="140" cy="154" rx="3" ry="4"   fill="#50C878"/>
+
+          <!-- Left eye (gold eyeshadow) -->
+          <g class="av-eye">
+            <ellipse cx="84" cy="119" rx="11" ry="6"   fill="#D4A030" opacity="0.45"/>
+            <ellipse cx="84" cy="122" rx="9.5" ry="9"  fill="white"/>
+            <ellipse cx="84" cy="123" rx="5.5" ry="6"  fill="#1A0A05"/>
+            <circle  cx="82" cy="120" r="2.2"           fill="white"/>
+            <path d="M74.5,116 Q84,111 93.5,116" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="77" y1="115" x2="74" y2="110" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="82" y1="112" x2="80" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="88" y1="112" x2="87" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="93" y1="114" x2="92" y2="109" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse class="av-lid av-lid-l" cx="84" cy="122" rx="9.5" ry="9" fill="#7A4520"/>
+          </g>
+
+          <!-- Right eye (gold eyeshadow) -->
+          <g class="av-eye">
+            <ellipse cx="116" cy="119" rx="11" ry="6"   fill="#D4A030" opacity="0.45"/>
+            <ellipse cx="116" cy="122" rx="9.5" ry="9"  fill="white"/>
+            <ellipse cx="116" cy="123" rx="5.5" ry="6"  fill="#1A0A05"/>
+            <circle  cx="114" cy="120" r="2.2"           fill="white"/>
+            <path d="M106.5,116 Q116,111 125.5,116" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="109" y1="115" x2="106" y2="110" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="114" y1="112" x2="112" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="120" y1="112" x2="119" y2="107" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="125" y1="114" x2="124" y2="109" stroke="#1A0A05" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse class="av-lid av-lid-r" cx="116" cy="122" rx="9.5" ry="9" fill="#7A4520"/>
+          </g>
+
+          <!-- Eyebrows -->
+          <path d="M74,110 Q84,104 93,108"  stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M107,108 Q116,104 126,110" stroke="#1A0A05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Nose -->
+          <path d="M100,134 Q97,142 93,145 Q100,147 107,145 Q103,142 100,134" fill="#4A2008" opacity="0.5"/>
+
+          <!-- Mouth -->
+          <path class="av-smile" d="M87,153 Q100,164 113,153" stroke="#8B2030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="av-sing-mouth">
+            <ellipse cx="100" cy="157" rx="13" ry="9"  fill="#5A1020"/>
+            <ellipse cx="100" cy="153" rx="11" ry="5"  fill="white"/>
+            <path d="M87,152 Q93,147 100,149 Q107,147 113,152" fill="#D4405A"/>
+            <path d="M87,155 Q100,164 113,155" fill="#C42845"/>
+          </g>
+
+          <!-- Cheek blush -->
+          <ellipse cx="70"  cy="134" rx="12" ry="7" fill="#E07050" opacity="0.22"/>
+          <ellipse cx="130" cy="134" rx="12" ry="7" fill="#E07050" opacity="0.22"/>
+
+          <!-- Multi-strand emerald necklace -->
+          <path d="M82,175 Q100,168 118,175" stroke="#E8C840" stroke-width="1.5" fill="none"/>
+          <path d="M85,178 Q100,172 115,178" stroke="#E8C840" stroke-width="1.2" fill="none"/>
+          <path d="M88,181 Q100,176 112,181" stroke="#E8C840" stroke-width="1"   fill="none"/>
+          <line x1="100" y1="176" x2="100" y2="185" stroke="#E8C840" stroke-width="1.5"/>
+          <ellipse cx="100" cy="190" rx="9"   ry="11"  fill="#E8C840"/>
+          <ellipse cx="100" cy="190" rx="5.5" ry="7.5" fill="#50C878"/>
+          <ellipse cx="100" cy="188" rx="2.5" ry="3"   fill="#AAFFD0" opacity="0.7"/>
+          <circle cx="90"  cy="177" r="2"   fill="#50C878"/>
+          <circle cx="110" cy="177" r="2"   fill="#50C878"/>
+          <circle cx="86"  cy="175" r="1.5" fill="#E8C840"/>
+          <circle cx="114" cy="175" r="1.5" fill="#E8C840"/>
+
+          <!-- Bracelets -->
+          <ellipse cx="157" cy="172" rx="7" ry="5" fill="none" stroke="#E8C840" stroke-width="2.5" transform="rotate(-22,157,172)"/>
+          <ellipse cx="159" cy="165" rx="7" ry="5" fill="none" stroke="#E8C840" stroke-width="2"   transform="rotate(-26,159,165)" opacity="0.7"/>
+
+          <!-- Blue bird (beak open, singing) -->
+          <g class="av-bird">
+            <path d="M153,153 Q146,159 148,164 Q154,162 155,153 Z" fill="#2A7ABE"/>
+            <ellipse cx="162" cy="148" rx="12" ry="8" fill="#4DA6E8"/>
+            <path d="M153,146 Q147,137 154,133 Q158,140 158,148 Z" fill="#3A90D0"/>
+            <path d="M152,148 Q145,141 151,135 Q155,139 157,148 Z" fill="#2A7ABE" opacity="0.75"/>
+            <path d="M155,145 Q157,139 160,137" stroke="#6BB8F0" stroke-width="1" fill="none" opacity="0.7"/>
+            <circle cx="170" cy="143" r="7" fill="#5BB8F5"/>
+            <path d="M176,142 L182,140 L181,145 Z" fill="#FF8C00"/>
+            <circle cx="172"   cy="141" r="2"   fill="white"/>
+            <circle cx="172.5" cy="141" r="1.1" fill="#1A0A05"/>
+          </g>
+
+          <!-- Sparkles -->
+          <g class="av-sparkles">
+            <path d="M136,58 L138,53 L140,58 L138,63 Z" fill="#FFE566" opacity="0.9"/>
+            <path d="M62,63 L64,58 L66,63 L64,68 Z"    fill="#FFE566" opacity="0.85"/>
+            <circle cx="156" cy="88"  r="3"   fill="#FFE566" opacity="0.6"/>
+            <line x1="158" y1="86" x2="161" y2="83" stroke="#FFE566" stroke-width="1" opacity="0.6"/>
+            <line x1="156" y1="86" x2="153" y2="83" stroke="#FFE566" stroke-width="1" opacity="0.6"/>
+            <circle cx="40"  cy="94"  r="2.5" fill="#FFE566" opacity="0.55"/>
+            <circle cx="172" cy="118" r="2"   fill="#FFE566" opacity="0.5"/>
+            <circle cx="28"  cy="148" r="1.5" fill="#FFE566" opacity="0.45"/>
+            <circle cx="187" cy="134" r="2"   fill="#FFE566" opacity="0.55"/>
+            <line x1="189" y1="132" x2="191" y2="130" stroke="#FFE566" stroke-width="1" opacity="0.55"/>
+          </g>
+
+        </g><!-- end av-figure -->
+      </svg>
+    </div><!-- end avatar-stage -->
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="sing-btn" id="sing-btn" aria-pressed="false">
+        <span class="btn-icon" aria-hidden="true">&#9654;</span>
+        <span class="btn-label">Sing!</span>
+      </button>
+    </div>
+
+    <!-- Tagline -->
+    <p class="page-tagline">
+      A kingdom of magic
+      <span class="tagline-dot">✦</span>
+      A friendship beyond dreams
+      <span class="tagline-dot">✦</span>
+      A princess destined for greatness
+    </p>
+
+  </div><!-- end page-wrap -->
+
+  <script>
+    // Generate twinkling stars
+    (function () {
+      const wrap = document.getElementById('stars-wrap');
+      for (let i = 0; i < 140; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2.5 + 0.7;
+        s.style.cssText =
+          `left:${Math.random()*100}vw;` +
+          `top:${Math.random()*78}vh;` +
+          `width:${size}px;height:${size}px;` +
+          `animation-delay:${(Math.random()*4).toFixed(2)}s;` +
+          `animation-duration:${(Math.random()*2+1.8).toFixed(2)}s`;
+        wrap.appendChild(s);
+      }
+    })();
+
+    // Generate floating golden lights
+    (function () {
+      const wrap   = document.getElementById('lights-wrap');
+      const colors = ['#E8C840','#FFE566','#C6E537','#FF6B9E','#50C878','#FFB0CC'];
+      for (let i = 0; i < 22; i++) {
+        const l = document.createElement('div');
+        l.className = 'flt-light';
+        l.style.cssText =
+          `left:${Math.random()*100}vw;` +
+          `bottom:${(Math.random()*50+8).toFixed(1)}vh;` +
+          `background:${colors[i % colors.length]};` +
+          `animation-delay:${(Math.random()*7).toFixed(2)}s;` +
+          `animation-duration:${(Math.random()*4+5).toFixed(2)}s`;
+        wrap.appendChild(l);
+      }
+    })();
+
+    // Singing toggle + cycling lyrics
+    const stage   = document.getElementById('avatar-stage');
+    const btn     = document.getElementById('sing-btn');
+    const lyricEl = document.getElementById('lyric-text');
+
+    const lyrics = [
+      'La la la! ♪',
+      'In my kingdom of magic…',
+      'Come sing with me! ♫',
+      'A princess destined for greatness! ♪',
+      'The adventure begins! ♬',
+      'Magic is everywhere! ✨',
+      'Sing, little bird, sing! ♪',
+      'Beyond dreams we fly! ♫',
+      'Every dream has wings! ♬',
+    ];
+    let lyricIdx  = 0;
+    let lyricTimer = null;
+
+    function showNextLyric() {
+      lyricEl.style.opacity = '0';
+      setTimeout(function () {
+        lyricEl.textContent = lyrics[lyricIdx];
+        lyricEl.style.opacity = '1';
+        lyricIdx = (lyricIdx + 1) % lyrics.length;
+      }, 280);
+    }
+
+    btn.addEventListener('click', function () {
+      const singing = stage.classList.toggle('singing');
+      btn.setAttribute('aria-pressed', String(singing));
+      btn.querySelector('.btn-icon').innerHTML = singing ? '&#9646;&#9646;' : '&#9654;';
+      btn.querySelector('.btn-label').textContent = singing ? 'Pause' : 'Sing!';
+
+      if (singing) {
+        showNextLyric();
+        lyricTimer = setInterval(showNextLyric, 2200);
+      } else {
+        clearInterval(lyricTimer);
+        lyricEl.style.opacity = '0';
+        setTimeout(function () { lyricEl.textContent = ''; }, 300);
+        lyricIdx = 0;
+      }
+    });
+  </script>
+
+</body>
+</html>
