@@ -1038,6 +1038,12 @@ p + p { margin-top: 1rem; }
   line-height: 1;
 }
 
+.avatar-full-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
 /* ---- Blue bird bob ---- */
 .av-bird {
   transform-box: fill-box;
