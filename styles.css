@@ -894,8 +894,18 @@ p + p { margin-top: 1rem; }
    ============================================================ */
 
 .avatar-section {
-  background: linear-gradient(160deg, var(--ivory) 60%, #f0e8de 100%);
+  background: linear-gradient(150deg, #f7f3ee 0%, #ede4f5 55%, #dfe8f8 100%);
   overflow: hidden;
+}
+
+.avatar-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--rose);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+  opacity: 0.85;
 }
 
 .avatar-layout {
